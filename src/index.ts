@@ -27,6 +27,8 @@ whenDOMReady.then(async () => {
         startDate,
         endDate,
         metricColours: parseMetricColours({ params, metrics: Object.keys(metricProperties) }),
+        // The builder only writes `columns=1` when two columns is turned off, so two columns is the default
+        twoColumns: params.get('columns') !== '1',
         hiddenItems: parseHiddenItems(params.get('hide')),
         isStandardArticle: params.get('article') === '1'
       }
