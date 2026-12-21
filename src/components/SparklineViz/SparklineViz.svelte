@@ -104,7 +104,7 @@
     name?: string;
 
     /**
-     * Whether to display charts in two columns on desktop. Ignored when there is only one chart.
+     * Whether to display charts in two columns on desktop.
      * @default true
      */
     twoColumns?: boolean;
@@ -269,9 +269,6 @@
         })
   );
 
-  // A single chart would leave the second column empty, so it always takes the full width
-  let isTwoColumn = $derived(twoColumns && displayCharts.length > 1);
-
   $effect(() => {
     if (clientHeight) {
       emitResize(clientHeight);
@@ -320,7 +317,7 @@
   <ul
     role="list"
     class="charts"
-    class:is-two-column={isTwoColumn}
+    class:is-two-column={twoColumns}
     aria-labelledby={listLabelledBy}
     aria-busy={charts.length === 0}
   >
